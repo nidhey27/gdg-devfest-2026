@@ -1,0 +1,14 @@
+# Kubernetes' version of the Cloud Run demo: add pods when CPU is busy.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: viral-app
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: viral-app}
+  minReplicas: 2
+  maxReplicas: 20
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 60}

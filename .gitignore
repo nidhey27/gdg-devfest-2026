@@ -1,0 +1,5 @@
+.DS_Store
+# videos are too big for git (GitHub limit is 100 MB)
+*.mov
+*.mp4
+practice/

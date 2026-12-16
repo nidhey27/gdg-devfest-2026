@@ -1,0 +1,22 @@
+# Keep 3 copies of the app running. Replace any that crash.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: viral-app}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: viral}}
+  template:
+    metadata: {labels: {app: viral}}
+    spec:
+      containers:
+      - name: app
+        # Your image in Artifact Registry (README step 5). Replace PROJECT_ID.
+        image: asia-south1-docker.pkg.dev/PROJECT_ID/apps/viral-app:1.0
+        ports: [{containerPort: 8080}]
+        env:
+        - {name: APP_VERSION, value: "gke-1.0"}
+        resources:
+          requests: {cpu: 250m, memory: 64Mi}   # the autoscaler measures CPU against this
+          limits: {memory: 128Mi}
+        readinessProbe:                        # only send traffic once /healthz answers
+          httpGet: {path: /healthz, port: 8080}
